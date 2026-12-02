@@ -55,7 +55,7 @@ const Container = styled.div`
       $isModalOpen && $isOpen && "top: 0; border-radius: 0;"}
   }
 
-   @media (min-width: 1024px) {
+  @media (min-width: 1024px) {
     padding: ${({ $isOpen }) => ($isOpen ? PADDING_DESKTOP : PADDING_CLOSED)};
     padding-bottom: ${({ $isOpen }) =>
       $isOpen ? PADDING_DESKTOP_BOTTOM : "15px"};

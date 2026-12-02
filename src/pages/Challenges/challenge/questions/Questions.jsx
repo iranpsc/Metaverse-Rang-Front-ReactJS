@@ -167,7 +167,7 @@ const Questions = ({
 
   const main = organizers?.[0];
   const prize = PRIZES[data?.prize_type];
-  const prizeImage = prize?.image ?? COLOR_CONFIG.psc.gif;
+  const prizeImage = prize?.image ?? "";
   const showAnswer = Boolean(answer);
 
   // دریافت سوال

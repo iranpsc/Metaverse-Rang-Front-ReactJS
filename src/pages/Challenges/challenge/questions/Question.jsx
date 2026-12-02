@@ -54,8 +54,8 @@ const Photo = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 60px;
+  width: 50px;
+  height: 50px;
   padding: 0 13px;
   border-radius: 5px;
   border: ${({ $state }) =>

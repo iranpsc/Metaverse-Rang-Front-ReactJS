@@ -184,7 +184,7 @@ const Content = ({ organizers, time }) => {
   return (
     <Container>
       <Timer>
-        <TitleBody weight title={getTranslation(1469)} />
+        <TitleBody weight title={getTranslation(1468)} />
         <TitleBody big weight primary title={time} />
       </Timer>
 

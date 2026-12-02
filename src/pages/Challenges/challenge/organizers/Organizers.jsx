@@ -10,7 +10,6 @@ const Wrapper = styled.div`
   flex-direction: column;
   width: 100%;
   height: 100%;
-
   @media (min-width: 1400px) {
     gap: 115px;
   }
