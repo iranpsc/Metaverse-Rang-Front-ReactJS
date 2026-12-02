@@ -12,7 +12,7 @@
 
 ## Introduction
 
-This project is designed as part of the national Iranian metaverse known as **MetaRang**. The goal is to develop a frontend platform that provides users with access to the features of the Iranian national metaverse through an optimized and user-friendly interface. This project is part of the Behesht Supply Chain and aims to create a unique and innovative user experience in virtual and parallel worlds.
+This project is designed as part of the national Iranian metaverse known as **MetaRang**. The goal is to develop a frontend platform that provides users with access to the features of the Iranian national metaverse through an optimized and user-friendly interface. This project is part of the Behesht Supply Chain and aims to create a unique and innovative user experience in virtual and parallel worlds .
 
 ## Installation
 
