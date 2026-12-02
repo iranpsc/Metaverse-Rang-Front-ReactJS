@@ -7,7 +7,7 @@ const Container = styled.div`
   padding-top: 10px;
   height: 30vh;
   @media (max-width: 1024px) {
-    height: 40vh;
+    height: 30vh;
   }
 `;
 

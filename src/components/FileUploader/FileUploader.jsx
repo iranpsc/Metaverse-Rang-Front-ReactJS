@@ -8,7 +8,7 @@ import styled, { css } from "styled-components";
 import downloadIcon from "../../assets/images/file-upload/download.png";
 import nonPhoto from "../../assets/images/file-upload/file.png";
 import remove from "../../assets/images/file-upload/remove.png";
-import { getTranslation } from "../../services/Utility";
+import { convertToPersian, getTranslation } from "../../services/Utility";
 import { responsiveFontSize, scale } from "../../styles/sizes";
 import TitleBody from "../TitleBody";
 import { getTone } from "../ConversationDetails/messageTone";
@@ -347,7 +347,9 @@ const FileUploader = ({
     }
 
     if (selectedFiles.some((file) => file.size > maxFileSizeMB * MB)) {
-      setMessage(getTranslation("1643"));
+      setMessage(
+        `فایل با حجم بیش از ${convertToPersian(maxFileSizeMB)} مگابایت مجاز نیست.`,
+      );
       return;
     }
 
