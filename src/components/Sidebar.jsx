@@ -59,6 +59,7 @@ const Container = styled.div`
 const Label = styled.div`
   font-weight: 500;
   white-space: normal;
+  white-space: nowrap;
   color: ${(props) =>
     props.$active
       ? props.theme.colors.primary
@@ -72,7 +73,7 @@ const Label = styled.div`
   transition: all 0.2s linear;
 
   @media (min-width: 998px) {
-    padding: 8px 20px;
+    padding: 8px 15px 8px 20px;
   }
 
   @media (min-width: 500px) and (max-width: 999px) {

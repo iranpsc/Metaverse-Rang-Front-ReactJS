@@ -1,21 +1,20 @@
-// مدال نمایش و چاپ رسید یک تراکنش (وضعیت، دارایی، کد، تاریخ، ساعت و مقدار)؛ مناسب باز شدن از ردیف جدول تراکنش‌ها یا بعد از بازگشت از درگاه پرداخت
-
 import styled, { createGlobalStyle } from "styled-components";
 import { createPortal } from "react-dom";
 import { AiFillCloseCircle } from "react-icons/ai";
 import { BsCheckCircleFill } from "react-icons/bs";
 import { IoReloadCircleSharp } from "react-icons/io5";
+
 import ModalXs from "../../../../components/Modal/ModalXs";
 import TitleBody from "../../../../components/TitleBody";
 import TitleHeader from "../../../../components/TitleHeader";
 import Button from "../../../../components/Button";
+
 import {
   ConvertJalali,
   convertToPersian,
   getTranslation,
 } from "../../../../services/Utility";
 
-// status بک‌اند => رنگ، آیکون و ترجمه‌ها (هر مقدار دیگر مثل -138 و -1 ناموفق حساب می‌شود)
 const STATUSES = {
   0: {
     color: "#00966d",
@@ -30,6 +29,7 @@ const STATUSES = {
     description: "760",
   },
 };
+
 const FAILED_STATUS = {
   color: "#C30000",
   Icon: AiFillCloseCircle,
@@ -37,9 +37,19 @@ const FAILED_STATUS = {
   description: "762",
 };
 
-// هنگام چاپ فقط خود رسید (#print-header) در وسط صفحه دیده می‌شود
 const PrintStyles = createGlobalStyle`
   @media print {
+
+    @page {
+      margin: 0;
+    }
+
+    body {
+      background: #fff !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
     body * {
       visibility: hidden !important;
     }
@@ -54,19 +64,59 @@ const PrintStyles = createGlobalStyle`
       top: 50% !important;
       left: 50% !important;
       transform: translate(-50%, -50%) !important;
+
       display: flex !important;
       flex-direction: column !important;
       align-items: center !important;
+
+      width: 90% !important;
+      max-width: 500px !important;
       margin: 0 !important;
       padding: 32px !important;
-      border-radius: 0 !important;
-      background: none !important;
+
+      background: #fff !important;
       box-shadow: none !important;
+      border-radius: 0 !important;
+
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
     }
 
-    .print-hide,
-    .print-hide * {
+    /* تمام متن‌های عادی مشکی */
+    #print-header .receipt-text,
+    #print-header .receipt-text * {
+      color: #000 !important;
+      -webkit-text-fill-color: #000 !important;
+    }
+
+    /* آیکون وضعیت: حفظ رنگ واقعی */
+    #print-header .status-icon,
+    #print-header .status-icon svg {
+      color: var(--status-color) !important;
+      fill: var(--status-color) !important;
+    }
+
+    /* عنوان وضعیت: حفظ رنگ واقعی */
+    #print-header .status-heading,
+    #print-header .status-heading *,
+    #print-header .status-heading h1,
+    #print-header .status-heading h2,
+    #print-header .status-heading h3,
+    #print-header .status-heading h4 {
+      color: var(--status-color) !important;
+      -webkit-text-fill-color: var(--status-color) !important;
+    }
+
+    /* مخفی کردن دکمه چاپ */
+    #print-header .print-hide,
+    #print-header .print-hide * {
       display: none !important;
+      visibility: hidden !important;
+    }
+
+    /* حذف محدودیت‌های احتمالی مدال */
+    #print-header img {
+      print-color-adjust: exact !important;
     }
   }
 `;
@@ -137,7 +187,6 @@ const Row = styled.div`
   }
 `;
 
-
 const AssetValue = styled.div`
   display: flex;
   align-items: center;
@@ -159,8 +208,26 @@ const PrintModal = ({
   setOpenPrint,
 }) => {
   const close = () => setOpenPrint(false);
+
   const { color, Icon, heading, description } =
     STATUSES[status] ?? FAILED_STATUS;
+
+  const handlePrint = () => {
+    const previousTitle = document.title;
+
+    document.title = code ?? "";
+
+    const restoreTitle = () => {
+      document.title = previousTitle;
+      window.removeEventListener("afterprint", restoreTitle);
+    };
+
+    window.addEventListener("afterprint", restoreTitle, {
+      once: true,
+    });
+
+    window.print();
+  };
 
   const rows = [
     {
@@ -174,51 +241,81 @@ const PrintModal = ({
         </AssetValue>
       ),
     },
-    { label: "747", value: <TitleBody title={code} /> },
-    { label: "748", value: <TitleBody title={ConvertJalali(date)} /> },
-    { label: "749", value: <TitleBody title={convertToPersian(time)} /> },
-    { label: "750", value: <TitleBody title={title} /> },
-    { label: "751", value: <TitleBody title={convertToPersian(count)} /> },
+    {
+      label: "747",
+      value: <TitleBody title={code} />,
+    },
+    {
+      label: "748",
+      value: <TitleBody title={ConvertJalali(date)} />,
+    },
+    {
+      label: "749",
+      value: <TitleBody title={convertToPersian(time)} />,
+    },
+    {
+      label: "750",
+      value: <TitleBody title={title} />,
+    },
+    {
+      label: "751",
+      value: <TitleBody title={convertToPersian(count)} />,
+    },
   ];
-  // پورتال لازم است چون این مدال داخل <tr> رندر می‌شود و div داخل tr معتبر نیست
+
   return createPortal(
-    <ModalXs
-      global
-      onlyExit
-      handleExitClick={close}
-      onClose={close}
-      hideTitle
-      compact
-    >
+    <>
       <PrintStyles />
 
-      <Receipt id="print-header">
-        <StatusIcon $color={color}>
-          <Icon size={80} />
-        </StatusIcon>
+      <ModalXs
+        global
+        onlyExit
+        handleExitClick={close}
+        onClose={close}
+        hideTitle
+        compact
+      >
+        <Receipt
+          id="print-header"
+          style={{
+            "--status-color": color,
+          }}
+        >
+          <StatusIcon className="status-icon" $color={color}>
+            <Icon size={80} />
+          </StatusIcon>
 
-        <TitleHeader
-          noMargin
-          big
-          color={color}
-          title={getTranslation(heading)}
-        />
-        <TitleBody title={getTranslation(description)} />
+          <div className="status-heading">
+            <TitleHeader
+              noMargin
+              big
+              color={color}
+              title={getTranslation(heading)}
+            />
+          </div>
 
-        <Info>
-          {rows.map(({ label, value }, index) => (
-            <Row key={index}>
-              <TitleBody title={getTranslation(label)} />
-              <TitleBody title={value} />
-            </Row>
-          ))}
+          <div className="receipt-text">
+            <TitleBody title={getTranslation(description)} />
+          </div>
 
-          <PrintAction>
-            <Button full label={getTranslation("67")} onClick={window.print} />
-          </PrintAction>
-        </Info>
-      </Receipt>
-    </ModalXs>,
+          <Info>
+            {rows.map(({ label, value }, index) => (
+              <Row key={index}>
+                <div className="receipt-text">
+                  <TitleBody title={getTranslation(label)} />
+                </div>
+
+                <div className="receipt-text">{value}</div>
+              </Row>
+            ))}
+
+            <PrintAction className="print-hide">
+              <Button full label={getTranslation("67")} onClick={handlePrint} />
+            </PrintAction>
+          </Info>
+        </Receipt>
+      </ModalXs>
+    </>,
     document.body,
   );
 };

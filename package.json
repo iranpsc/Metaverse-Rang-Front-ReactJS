@@ -17,7 +17,7 @@
   },
   "overrides": {
     "quill": "2.0.2",
-    "ws": "8.21.0",
+    "ws": "8.23.0",
     "react": "$react",
     "react-dom": "$react-dom",
     "axios": "$axios",
@@ -34,7 +34,7 @@
     "axios": "^1.18.0",
     "compressorjs": "^1.2.1",
     "dompurify": "^3.3.0",
-    "i18next": "^23.15.1",
+    "i18next": "^26.3.4",
     "jalaali-js": "^2.0.1",
     "jscpd": "^5.4.3",
     "keen-slider": "^6.8.6",

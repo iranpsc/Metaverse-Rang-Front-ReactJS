@@ -19,7 +19,7 @@ import TitleHeader from "../../../../../components/TitleHeader";
 const Card = styled.div`
   position: relative;
   width: 100%;
-  max-width: 281px;
+  max-width: 497px;
   min-width: 164px;
   box-sizing: border-box;
   padding: 20px 8px;
