@@ -2,10 +2,7 @@
 
 import styled from "styled-components";
 import DOMPurify from "dompurify";
-import {
-  DOMPURIFY_CONFIG,
-  ensureDomPurifyHooks,
-} from "../services/Utility";
+import { DOMPURIFY_CONFIG, ensureDomPurifyHooks } from "../services/Utility";
 import { getSize } from "../styles/sizes";
 
 const Content = styled.div`

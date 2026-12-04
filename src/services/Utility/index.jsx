@@ -139,12 +139,6 @@ export const ensureDomPurifyHooks = () => {
   isDomPurifyHooked = true;
 };
 
-export const SanitizeHTML = (html) => {
-  if (typeof html !== "string" || !html.trim()) return "";
-
-  ensureDomPurifyHooks();
-  return DOMPurify.sanitize(html, DOMPURIFY_CONFIG);
-};
 
 // تاریخ شمسی بگیره میلادی بر میگردونه و میلادی بگیره شمسی بر میگردونه
 export function ConvertJalali(date) {
