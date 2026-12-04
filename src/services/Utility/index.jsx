@@ -47,93 +47,98 @@ const sanitizeStyle = (style) => {
   return safeStyles.join("; ");
 };
 
-export const SanitizeHTML = (html) => {
-  if (typeof html !== "string" || !html.trim()) return "";
+export const DOMPURIFY_CONFIG = {
+  ALLOWED_TAGS: [
+    "div",
+    "p",
+    "br",
+    "hr",
+    "span",
+    "b",
+    "strong",
+    "i",
+    "em",
+    "u",
+    "s",
+    "mark",
+    "small",
+    "sub",
+    "sup",
+    "code",
+    "pre",
+    "blockquote",
+    "ul",
+    "ol",
+    "li",
+    "dl",
+    "dt",
+    "dd",
+    "a",
+    "img",
+    "table",
+    "thead",
+    "tbody",
+    "tfoot",
+    "tr",
+    "th",
+    "td",
+    "h1",
+    "h2",
+    "h3",
+    "h4",
+    "h5",
+    "h6",
+  ],
+  ALLOWED_ATTR: [
+    "href",
+    "title",
+    "target",
+    "rel",
+    "src",
+    "alt",
+    "colspan",
+    "rowspan",
+    "width",
+    "height",
+    "style",
+  ],
+  FORBID_TAGS: [
+    "script",
+    "iframe",
+    "object",
+    "embed",
+    "form",
+    "input",
+    "button",
+  ],
+  ALLOW_DATA_ATTR: false,
+};
 
-  const cleanHTML = DOMPurify.sanitize(html, {
-    ALLOWED_TAGS: [
-      "div",
-      "p",
-      "br",
-      "hr",
-      "span",
-      "b",
-      "strong",
-      "i",
-      "em",
-      "u",
-      "s",
-      "mark",
-      "small",
-      "sub",
-      "sup",
-      "code",
-      "pre",
-      "blockquote",
-      "ul",
-      "ol",
-      "li",
-      "dl",
-      "dt",
-      "dd",
-      "a",
-      "img",
-      "table",
-      "thead",
-      "tbody",
-      "tfoot",
-      "tr",
-      "th",
-      "td",
-      "h1",
-      "h2",
-      "h3",
-      "h4",
-      "h5",
-      "h6",
-    ],
+let isDomPurifyHooked = false;
 
-    ALLOWED_ATTR: [
-      "href",
-      "title",
-      "target",
-      "src",
-      "alt",
-      "colspan",
-      "rowspan",
-      "width",
-      "height",
-      "style",
-    ],
+export const ensureDomPurifyHooks = () => {
+  if (isDomPurifyHooked || typeof window === "undefined") return;
 
-    FORBID_TAGS: [
-      "script",
-      "iframe",
-      "object",
-      "embed",
-      "form",
-      "input",
-      "button",
-    ],
+  DOMPurify.addHook("uponSanitizeAttribute", (node, data) => {
+    if (data.attrName !== "style") return;
 
-    ALLOW_DATA_ATTR: false,
-  });
-
-  const template = document.createElement("template");
-  template.innerHTML = cleanHTML;
-
-  template.content.querySelectorAll("[style]").forEach((element) => {
-    const safeStyle = sanitizeStyle(element.getAttribute("style"));
-
+    const safeStyle = sanitizeStyle(data.attrValue);
     if (safeStyle) {
-      element.setAttribute("style", safeStyle);
+      data.attrValue = safeStyle;
     } else {
-      element.removeAttribute("style");
+      data.keepAttr = false;
     }
   });
 
-  return template.innerHTML;
+  DOMPurify.addHook("afterSanitizeAttributes", (node) => {
+    if (node.tagName === "A" && node.getAttribute("target") === "_blank") {
+      node.setAttribute("rel", "noopener noreferrer");
+    }
+  });
+
+  isDomPurifyHooked = true;
 };
+
 
 // تاریخ شمسی بگیره میلادی بر میگردونه و میلادی بگیره شمسی بر میگردونه
 export function ConvertJalali(date) {

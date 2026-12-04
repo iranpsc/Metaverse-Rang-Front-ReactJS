@@ -11,33 +11,42 @@ import styled, { css } from "styled-components";
 import { useLanguage } from "../services/reducers/LanguageContext.jsx";
 import { useTheme } from "../services/reducers/ThemeContext.jsx";
 import { getTranslation } from "../services/Utility";
-import { getSize } from "../styles/sizes.js";
+import { inputFontSize } from "../styles/sizes.js";
 
 const DateContainer = styled.div`
   display: flex;
-  flex-grow: 1;
   align-items: center;
   justify-content: space-between;
   box-sizing: border-box;
-  width: 100%;
+  width: ${({ $width }) => $width};
   max-width: 100%;
-  padding: 0 ;
+  padding: 0;
   overflow: hidden;
   border: 1px solid
     ${({ theme, $error }) =>
-      $error ? "red" : theme.colors.newColors.otherColors.inputBorder};
+      $error
+        ? "rgba(224, 49, 49, 0.50)"
+        : theme.colors.newColors.otherColors.inputBorder};
   border-radius: 5px;
   background-color: ${({ theme }) =>
     theme.colors.newColors.otherColors.inputBg};
-  font-size: ${({ $size }) => getSize($size, "base")};
+  ${inputFontSize}
 
   svg {
     color: ${({ theme }) => theme.colors.newColors.otherColors.iconBg};
+    flex-shrink: 0;
+    margin-inline-end: 12px;
+  }
+
+  .rmdp-container {
+    flex: 1;
+    min-width: 0;
   }
 
   input {
     width: 100%;
     height: 100%;
+    box-sizing: border-box;
     padding: 10px 12px;
     font-size: inherit;
     font-weight: 400;
@@ -47,13 +56,10 @@ const DateContainer = styled.div`
     color: ${({ theme }) => theme.colors.newColors.shades.title};
   }
 
-  @media (min-width: 500px) and (max-width: 999px) {
-    font-size: 12px;
-
-  }
-
-  @media (min-width: 1280px) {
-    font-size: ${({ $size }) => getSize($size, "desktop")};
+  @media (max-width: 1000px) {
+    input {
+      padding-block: 6px;
+    }
   }
 
   ${({ $disabled }) =>

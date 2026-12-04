@@ -155,7 +155,6 @@ const IdentityInputs = ({ initialKyc = {}, onSubmitSuccess }) => {
     })
       .then((response) => onSubmitSuccess?.(response.data.data))
       .catch((error) => {
-
         const fields = getResponseErrorFields(error);
         if (fields.length > 0) {
           setErrorFields((prev) => [...new Set([...prev, ...fields])]);

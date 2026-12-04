@@ -33,7 +33,7 @@
     "@walletconnect/ethereum-provider": "^2.26.0",
     "axios": "^1.18.0",
     "compressorjs": "^1.2.1",
-    "dompurify": "^3.3.0",
+    "dompurify": "^3.5.1",
     "i18next": "^27.2.10",
     "jalaali-js": "^2.0.1",
     "jscpd": "^5.4.3",
