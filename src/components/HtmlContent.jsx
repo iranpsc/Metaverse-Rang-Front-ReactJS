@@ -1,7 +1,11 @@
 // برای نمایش محتوای html ک با تگ از سکند دریافت میشود
 
 import styled from "styled-components";
-import { SanitizeHTML } from "../services/Utility";
+import DOMPurify from "dompurify";
+import {
+  DOMPURIFY_CONFIG,
+  ensureDomPurifyHooks,
+} from "../services/Utility";
 import { getSize } from "../styles/sizes";
 
 const Content = styled.div`
@@ -24,16 +28,22 @@ const Content = styled.div`
   }
 `;
 
-const HtmlContent = ({ html, className, style, size = "default" }) => (
-  <Content
-    className={className}
-    style={style}
-    $size={size}
-    //flase positive && secured by sanitizeHtml===>dompurify
-    dangerouslySetInnerHTML={{
-      __html: SanitizeHTML(html),
-    }}
-  />
-);
+const HtmlContent = ({ html, className, style, size = "default" }) => {
+  ensureDomPurifyHooks();
+
+  return (
+    <Content
+      className={className}
+      style={style}
+      $size={size}
+      dangerouslySetInnerHTML={{
+        __html: DOMPurify.sanitize(
+          typeof html === "string" ? html : "",
+          DOMPURIFY_CONFIG,
+        ),
+      }}
+    />
+  );
+};
 
 export default HtmlContent;
